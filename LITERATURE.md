@@ -1,0 +1,9 @@
+# Research context and related tools
+
+- Khandani & Lo, *What happened to the quants in August 2007? Evidence from factors and transactions data*, JFM 2011, [DOI](https://doi.org/10.1016/j.finmar.2010.07.005), [NBER working paper](https://www.nber.org/papers/w14465). Empirical evidence motivates the possibility of coordinated unwinds; this simulation is not a replication.
+- Brunnermeier & Pedersen, *Market Liquidity and Funding Liquidity*, RFS 2009, [NBER](https://www.nber.org/papers/w12939). Funding and market liquidity feedback motivates explicit credit and forced sales, not an imposed price shock multiplier.
+- Brock & Hommes, *Heterogeneous beliefs and routes to chaos in a simple asset pricing model*, JEDC 1998, [DOI](https://doi.org/10.1016/S0165-1889(98)00011-6). Motivates heterogeneity; we do not reproduce their evolutionary belief switching.
+- Byrd, Hybinette & Balch, *ABIDES: Towards High-Fidelity Market Simulation for AI Research* (2019), [paper](https://arxiv.org/abs/1904.12066), [BSD license](https://github.com/abides-sim/abides/blob/master/LICENSE.txt). ABIDES models discrete event exchange/agents and network latencies. Our narrower call auction focuses on exposure and signal-correlation counterfactuals with transparent ledger. Not a head-to-head benchmark; no code imported.
+- [HftBacktest](https://hftbacktest.readthedocs.io/en/latest/order_fill.html) is a historical replay engine with queue models, with explicit no-market-impact limitation. This project deliberately replaces replay with synthetic endogenous trading. [MIT license](https://github.com/nkaz001/hftbacktest/blob/master/LICENSE). No code imported.
+
+Research contribution is the specified experiment and its reproducibility; no claim of first-ever crowding simulation or superiority to established projects. Primary source details verified in Phase 0.

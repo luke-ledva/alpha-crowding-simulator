@@ -1,0 +1,1 @@
+{"steps":350,"warmup":50,"shock_time":175,"pulse_time":100,"dev_seeds":[0,49],"validation_seeds":[50,99],"locked_seeds":[100,299],"bootstrap_seed":20261228,"bootstrap_draws":5000,"adoption":[0,0.1,0.25,0.5,0.75,0.9,1],"rho":[0,0.25,0.5,0.75,1],"capacity":[0.5,1,2,4],"dealer_caps":[4,12]}
