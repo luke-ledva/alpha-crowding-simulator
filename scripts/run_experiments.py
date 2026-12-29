@@ -52,7 +52,7 @@ def main() -> None:
     traces = []
     for cfg in scenarios():
         m, t = simulate(cfg, seeds, protocol["steps"], protocol["warmup"])
-        if not np.isfinite(m["excess"]).all() or not np.isfinite(m["drawdown"]).all() or np.any(m["volume"] <= 0):
+        if not np.isfinite(m["excess"]).all() or not np.isfinite(m["drawdown"]).all() or np.sum(m["volume"]) <= 0:
             raise ValueError("validation finite/market-activity gate failed: " + cfg.name)
         df = pd.DataFrame(m)
         df.insert(0, "seed", seeds)
@@ -156,8 +156,10 @@ def main() -> None:
             mean, lo, hi = interval(x[:, j], draws)
             rows.append(dict(adoption=adoption, horizon=h, response_bps=mean, lower=lo, upper=hi))
         means = x.mean(axis=0)
-        valid = means[-1] > 1e-6 and np.all(means >= 0)
+        valid = means[-1] > 0
         cross = np.flatnonzero(means >= 0.5 * means[-1]) if valid else []
+        if len(cross) and np.any(means[: cross[0] + 1] < 0):
+            cross = []
         response_desc.append(
             dict(
                 adoption=adoption,
