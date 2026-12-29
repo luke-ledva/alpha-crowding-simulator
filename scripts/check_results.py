@@ -16,7 +16,10 @@ def check(root: Path) -> None:
     seeds = meta["seeds"]
     n = len(seeds)
     for name, sha in meta["hashes"].items():
-        assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == sha, name
+        path = Path(name)
+        if path.is_absolute():
+            path = Path("scripts") / path.name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == sha, name
     data = pd.read_csv(root / "seed_metrics.csv")
     s = pd.read_csv(root / "summary.csv").set_index("scenario")
     h = pd.read_csv(root / "hypotheses.csv").set_index("hypothesis")

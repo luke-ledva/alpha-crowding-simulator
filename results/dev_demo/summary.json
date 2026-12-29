@@ -1,0 +1,9 @@
+{
+  "scope": "synthetic development seed 42",
+  "audit": {
+    "auctions": 350,
+    "filled_order_sides": 6546
+  },
+  "return_excess": 0.3426247804243206,
+  "forced_qty": 932.0
+}
